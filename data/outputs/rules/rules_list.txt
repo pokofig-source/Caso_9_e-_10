@@ -1,0 +1,22 @@
+Lista de regras extraidas da arvore
+=================================
+
+Regra 1:
+SE REP_PC <= 0.321884 E LS <= -2.753619
+ENTAO CLASS_Y = 1
+
+Regra 2:
+SE REP_PC <= 0.321884 E LS > -2.753619
+ENTAO CLASS_Y = 0
+
+Regra 3:
+SE REP_PC > 0.321884 E FORN_VEN <= 0.095332 E GA <= 1.917943
+ENTAO CLASS_Y = 0
+
+Regra 4:
+SE REP_PC > 0.321884 E FORN_VEN <= 0.095332 E GA > 1.917943
+ENTAO CLASS_Y = 1
+
+Regra 5:
+SE REP_PC > 0.321884 E FORN_VEN > 0.095332
+ENTAO CLASS_Y = 1

@@ -1,0 +1,6 @@
+numero_regra,leaf_id,condicoes,classe_prevista,cobertura_treino,precisao_treino,cobertura_teste,precisao_teste,excecoes_teste
+1,2,REP_PC <= 0.321884 E LS <= -2.753619,1,1,1.0,2,1.0,0
+2,3,REP_PC <= 0.321884 E LS > -2.753619,0,23,1.0,10,0.9,1
+3,6,REP_PC > 0.321884 E FORN_VEN <= 0.095332 E GA <= 1.917943,0,7,0.8571428571428571,4,1.0,0
+4,7,REP_PC > 0.321884 E FORN_VEN <= 0.095332 E GA > 1.917943,1,6,1.0,1,1.0,0
+5,8,REP_PC > 0.321884 E FORN_VEN > 0.095332,1,26,1.0,11,1.0,0

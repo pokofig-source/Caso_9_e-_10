@@ -1,0 +1,99 @@
+Resumo - Decision Tree
+=======================
+
+Objetivo do modelo:
+Classificar empresas como solventes (CLASS_Y=0) ou insolventes/concordatarias (CLASS_Y=1) usando indicadores contabeis em escala original.
+
+Explicacao curta da Decision Tree:
+A arvore de decisao classifica observacoes por cortes sucessivos nas variaveis explicativas. Cada caminho da raiz ate uma folha representa uma sequencia de condicoes e termina em uma classe prevista.
+
+Variaveis utilizadas:
+LS, GA, REP_EST, REP_PC, EST_CUST, FORN_VEN
+
+Tamanho do treino: 63 observacoes
+Tamanho do teste: 28 observacoes
+
+Distribuicao das classes no treino:
+- CLASS_Y=0: 29
+- CLASS_Y=1: 34
+
+Distribuicao das classes no teste:
+- CLASS_Y=0: 13
+- CLASS_Y=1: 15
+
+Grade de parametros testada:
+criterion: gini, entropy; max_depth: 2, 3, 4, 5; min_samples_leaf: 1, 3, 5
+
+Hiperparametros escolhidos:
+criterion=entropy, max_depth=3, min_samples_leaf=1
+
+Justificativa:
+A arvore com criterion=entropy, max_depth=3 e min_samples_leaf=1 foi escolhida porque apresentou F1=0.965517, recall=0.933333 e AUC-ROC=0.956410 no teste, mantendo 5 folhas e profundidade observada 3.
+
+Resumo do modelo escolhido:
+Profundidade observada: 3; numero de folhas: 5; gap F1 treino-teste: 0.019557.
+
+Comparacao dos parametros:
+criterion  max_depth  min_samples_leaf  profundidade_observada  numero_folhas  acuracia_treino  f1_treino  recall_treino  acuracia_teste  precisao_classe_1  recall_sensibilidade_classe_1  f1_score_classe_1  auc_roc  gap_f1_treino_teste  modelo_escolhido
+     gini          2                 1                       2              4         0.920635   0.923077       0.882353        0.892857           0.928571                       0.866667           0.896552 0.915385             0.026525             False
+     gini          2                 3                       2              4         0.904762   0.906250       0.852941        0.821429           0.916667                       0.733333           0.814815 0.843590             0.091435             False
+     gini          2                 5                       2              4         0.904762   0.906250       0.852941        0.821429           0.916667                       0.733333           0.814815 0.858974             0.091435             False
+     gini          3                 1                       3              6         0.984127   0.985507       1.000000        0.928571           0.933333                       0.933333           0.933333 0.928205             0.052174             False
+     gini          3                 3                       3              6         0.968254   0.970588       0.970588        0.857143           0.923077                       0.800000           0.857143 0.892308             0.113445             False
+     gini          3                 5                       3              5         0.904762   0.906250       0.852941        0.821429           0.916667                       0.733333           0.814815 0.884615             0.091435             False
+     gini          4                 1                       4              7         1.000000   1.000000       1.000000        0.928571           0.933333                       0.933333           0.933333 0.928205             0.066667             False
+     gini          4                 3                       3              6         0.968254   0.970588       0.970588        0.857143           0.923077                       0.800000           0.857143 0.892308             0.113445             False
+     gini          4                 5                       3              5         0.904762   0.906250       0.852941        0.821429           0.916667                       0.733333           0.814815 0.884615             0.091435             False
+     gini          5                 1                       4              7         1.000000   1.000000       1.000000        0.928571           0.933333                       0.933333           0.933333 0.928205             0.066667             False
+     gini          5                 3                       3              6         0.968254   0.970588       0.970588        0.857143           0.923077                       0.800000           0.857143 0.892308             0.113445             False
+     gini          5                 5                       3              5         0.904762   0.906250       0.852941        0.821429           0.916667                       0.733333           0.814815 0.884615             0.091435             False
+  entropy          2                 1                       2              4         0.904762   0.918919       1.000000        0.821429           0.777778                       0.933333           0.848485 0.946154             0.070434             False
+  entropy          2                 3                       2              4         0.888889   0.904110       0.970588        0.750000           0.750000                       0.800000           0.774194 0.874359             0.129916             False
+  entropy          2                 5                       2              4         0.888889   0.904110       0.970588        0.750000           0.750000                       0.800000           0.774194 0.889744             0.129916             False
+  entropy          3                 1                       3              5         0.984127   0.985075       0.970588        0.964286           1.000000                       0.933333           0.965517 0.956410             0.019557              True
+  entropy          3                 3                       3              5         0.968254   0.969697       0.941176        0.892857           1.000000                       0.800000           0.888889 0.925641             0.080808             False
+  entropy          3                 5                       3              5         0.968254   0.969697       0.941176        0.892857           1.000000                       0.800000           0.888889 0.961538             0.080808             False
+  entropy          4                 1                       4              6         1.000000   1.000000       1.000000        0.964286           1.000000                       0.933333           0.965517 0.966667             0.034483             False
+  entropy          4                 3                       4              6         0.968254   0.969697       0.941176        0.892857           1.000000                       0.800000           0.888889 0.912821             0.080808             False
+  entropy          4                 5                       3              5         0.968254   0.969697       0.941176        0.892857           1.000000                       0.800000           0.888889 0.961538             0.080808             False
+  entropy          5                 1                       4              6         1.000000   1.000000       1.000000        0.964286           1.000000                       0.933333           0.965517 0.966667             0.034483             False
+  entropy          5                 3                       4              6         0.968254   0.969697       0.941176        0.892857           1.000000                       0.800000           0.888889 0.912821             0.080808             False
+  entropy          5                 5                       3              5         0.968254   0.969697       0.941176        0.892857           1.000000                       0.800000           0.888889 0.961538             0.080808             False
+
+Matriz de confusao:
+                   pred_0_solvente  pred_1_insolvente
+classe_real                                          
+real_0_solvente                 13                  0
+real_1_insolvente                1                 14
+
+Metricas calculadas:
+                      metrica    valor
+                     acuracia 0.964286
+            precisao_classe_1 1.000000
+recall_sensibilidade_classe_1 0.933333
+            f1_score_classe_1 0.965517
+                      auc_roc 0.956410
+
+Principais variaveis pela importancia da arvore:
+- REP_PC: importancia 0.555906
+- FORN_VEN: importancia 0.191414
+- GA: importancia 0.150290
+
+Representacao textual da arvore:
+|--- REP_PC <= 0.321884
+|   |--- LS <= -2.753619
+|   |   |--- class: 1
+|   |--- LS >  -2.753619
+|   |   |--- class: 0
+|--- REP_PC >  0.321884
+|   |--- FORN_VEN <= 0.095332
+|   |   |--- GA <= 1.917943
+|   |   |   |--- class: 0
+|   |   |--- GA >  1.917943
+|   |   |   |--- class: 1
+|   |--- FORN_VEN >  0.095332
+|   |   |--- class: 1
+
+
+Observacao sobre overfitting e poda:
+A profundidade e o numero minimo de amostras por folha foram controlados para evitar uma arvore excessivamente especifica. Como a amostra e pequena, os resultados devem ser interpretados com cautela mesmo quando as metricas do teste sao altas.

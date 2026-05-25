@@ -1,0 +1,62 @@
+Resumo - Inducao de Regras
+===========================
+
+Objetivo do modelo:
+Classificar empresas como solventes (CLASS_Y=0) ou insolventes/concordatarias (CLASS_Y=1) usando regras extraidas de uma arvore de decisao controlada.
+
+Explicacao curta sobre inducao de regras:
+A inducao de regras transforma caminhos da arvore em criterios do tipo SE condicoes ENTAO classe. Essa forma e util para comunicacao gerencial porque explicita os cortes usados na classificacao.
+
+Configuracao da arvore-base:
+criterion=entropy, max_depth=3, min_samples_leaf=1
+
+Variaveis utilizadas:
+LS, GA, REP_EST, REP_PC, EST_CUST, FORN_VEN
+
+Tamanho do treino: 63 observacoes
+Tamanho do teste: 28 observacoes
+
+Distribuicao das classes no treino:
+- CLASS_Y=0: 29
+- CLASS_Y=1: 34
+
+Distribuicao das classes no teste:
+- CLASS_Y=0: 13
+- CLASS_Y=1: 15
+
+Quantidade de regras geradas: 5
+
+Regras mais relevantes por cobertura no teste:
+- Regra 5: classe 1; cobertura teste 11; precisao teste 1.000000; condicoes: REP_PC > 0.321884 E FORN_VEN > 0.095332
+- Regra 2: classe 0; cobertura teste 10; precisao teste 0.900000; condicoes: REP_PC <= 0.321884 E LS > -2.753619
+- Regra 3: classe 0; cobertura teste 4; precisao teste 1.000000; condicoes: REP_PC > 0.321884 E FORN_VEN <= 0.095332 E GA <= 1.917943
+- Regra 1: classe 1; cobertura teste 2; precisao teste 1.000000; condicoes: REP_PC <= 0.321884 E LS <= -2.753619
+- Regra 4: classe 1; cobertura teste 1; precisao teste 1.000000; condicoes: REP_PC > 0.321884 E FORN_VEN <= 0.095332 E GA > 1.917943
+
+Metricas por regra:
+ numero_regra  leaf_id                                                 condicoes  classe_prevista  cobertura_treino  precisao_treino  cobertura_teste  precisao_teste  excecoes_teste
+            1        2                      REP_PC <= 0.321884 E LS <= -2.753619                1                 1         1.000000                2             1.0               0
+            2        3                       REP_PC <= 0.321884 E LS > -2.753619                0                23         1.000000               10             0.9               1
+            3        6 REP_PC > 0.321884 E FORN_VEN <= 0.095332 E GA <= 1.917943                0                 7         0.857143                4             1.0               0
+            4        7  REP_PC > 0.321884 E FORN_VEN <= 0.095332 E GA > 1.917943                1                 6         1.000000                1             1.0               0
+            5        8                   REP_PC > 0.321884 E FORN_VEN > 0.095332                1                26         1.000000               11             1.0               0
+
+Matriz de confusao geral das regras:
+                   pred_0_solvente  pred_1_insolvente
+classe_real                                          
+real_0_solvente                 13                  0
+real_1_insolvente                1                 14
+
+Metricas gerais do conjunto de regras:
+                      metrica    valor
+                     acuracia 0.964286
+            precisao_classe_1 1.000000
+recall_sensibilidade_classe_1 0.933333
+            f1_score_classe_1 0.965517
+                      auc_roc 0.956410
+
+Observacao sobre interpretabilidade:
+As regras sao diretamente legiveis como criterios de classificacao. Isso facilita explicar por que uma empresa foi classificada como solvente ou insolvente.
+
+Observacao sobre risco de regras especificas demais:
+Regras com baixa cobertura podem ser instaveis, especialmente em uma amostra pequena. Por isso, cobertura, excecoes e desempenho geral devem ser analisados em conjunto.

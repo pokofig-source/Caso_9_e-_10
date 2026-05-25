@@ -1,0 +1,6 @@
+metrica,valor
+acuracia,0.9642857142857143
+precisao_classe_1,1.0
+recall_sensibilidade_classe_1,0.9333333333333333
+f1_score_classe_1,0.9655172413793104
+auc_roc,0.9564102564102563

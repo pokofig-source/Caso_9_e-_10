@@ -1,0 +1,29 @@
+Resumo - Comparacao dos Modelos
+===============================
+
+Objetivo:
+Comparar os resultados ja salvos de Decision Tree e Inducao de Regras usando o mesmo split treino/teste.
+
+Classe positiva:
+A classe positiva e CLASS_Y=1, que representa empresa insolvente/concordataria.
+
+Tabela comparativa:
+           modelo  acuracia  precisao_classe_1  recall_classe_1  f1_classe_1  auc_roc interpretabilidade                                                                                                    observacoes_qualitativas  rank_medio  melhor_desempenho_geral  melhor_recall_classe_1  melhor_f1_classe_1  melhor_auc_roc
+    Decision Tree  0.964286                1.0         0.933333     0.965517  0.95641               Alta               Modelo visual e explicavel, mas pode gerar arvores instaveis em amostras pequenas se a poda for insuficiente.         1.0                     True                    True                True            True
+Inducao de Regras  0.964286                1.0         0.933333     0.965517  0.95641         Muito alta Regras sao mais faceis de comunicar como criterios gerenciais, mas regras com baixa cobertura podem ser especificas demais.         1.0                     True                    True                True            True
+
+Destaques:
+- Melhor desempenho geral pelo rank medio das metricas: Decision Tree, Inducao de Regras.
+- Melhor recall para insolvencia: Decision Tree, Inducao de Regras (0.933333).
+- Melhor F1-score: Decision Tree, Inducao de Regras (0.965517).
+- Melhor acuracia: Decision Tree, Inducao de Regras (0.964286).
+- Melhor AUC-ROC: Decision Tree, Inducao de Regras (0.956410).
+
+Interpretacao:
+Neste problema, recall da classe 1 e especialmente importante, porque um falso negativo significa classificar uma empresa insolvente como solvente. Esse tipo de erro pode ser grave em analise de risco.
+
+Recomendacao final:
+Como as regras foram extraidas da propria arvore escolhida, o desempenho preditivo dos dois modelos ficou igual no teste. A recomendacao final e usar a Decision Tree quando a visualizacao da estrutura hierarquica for mais importante e usar o conjunto de regras quando a comunicacao gerencial por criterios SE/ENTAO for prioridade.
+
+Limitacoes:
+A amostra e pequena, com 91 empresas na base original, e a etapa de preparacao indicou possiveis outliers fortes. Alem disso, as regras foram derivadas da arvore, entao elas nao representam um algoritmo independente de inducao de regras como RIPPER/JRip. Os resultados devem ser interpretados como apoio analitico, nao como conclusao definitiva isolada.
